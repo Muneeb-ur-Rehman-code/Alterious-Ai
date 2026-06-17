@@ -12,6 +12,7 @@ import {
   RefreshCw,
   Eye,
   X,
+  Menu,
   ChevronRight,
   Mail,
   Zap,
@@ -67,6 +68,7 @@ function App() {
   const [activeProject, setActiveProject] = useState('nexacare');
   const [emailSubmitted, setEmailSubmitted] = useState(false);
   const [emailInput, setEmailInput] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const projectsData = {
     nexacare: {
@@ -115,21 +117,37 @@ function App() {
   return (
     <>
       {/* Navbar */}
-      <nav className="navbar">
+      <nav className={`navbar ${menuOpen ? 'navbar-menu-open' : ''}`}>
         <div className="logo-container">
           <div className="logo-placeholder">A</div>
           <span className="logo-text">alterious.ai</span>
         </div>
-        <ul className="nav-links">
-          <li><a href="#how-it-works">How it works</a></li>
-          <li><a href="#examples">Examples</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#about">About</a></li>
+        <ul className={`nav-links ${menuOpen ? 'nav-links-open' : ''}`}>
+          <li className="nav-menu-cta-item">
+            <a href="#generate" className="nav-cta btn-text" onClick={() => setMenuOpen(false)}>
+              Get started <ArrowRight size={18} />
+            </a>
+          </li>
+          <li><a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a></li>
+          <li><a href="#examples" onClick={() => setMenuOpen(false)}>Examples</a></li>
+          <li><a href="#features" onClick={() => setMenuOpen(false)}>Features</a></li>
+          <li><a href="#pricing" onClick={() => setMenuOpen(false)}>Pricing</a></li>
+          <li><a href="#about" onClick={() => setMenuOpen(false)}>About</a></li>
         </ul>
-        <a href="#generate" className="nav-cta btn-text">
-          Get started <ArrowRight size={18} />
-        </a>
+        <div className="navbar-actions">
+          <button
+            type="button"
+            className="nav-menu-btn"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+          <a href="#generate" className="nav-cta btn-text nav-cta-header">
+            Get started <ArrowRight size={18} />
+          </a>
+        </div>
       </nav>
 
       {/* Hero Section */}
@@ -140,8 +158,8 @@ function App() {
             <div className="hero-content">
               <p className="hero-alert-text">No internships? No good offers? No interview call?</p>
               <h1 className="hero-heading-new">
-                Maybe you don't need more skills —<br />
-                but a <span className="elevated">better portfolio.</span>
+                Maybe you don't need more skills<br />
+                — but a <span className="elevated">better portfolio.</span>
               </h1>
               <p className="body-large hero-description">
                 Alterious.ai turns your GitHub, LinkedIn and CV into a stunning portfolio that gets you noticed.
