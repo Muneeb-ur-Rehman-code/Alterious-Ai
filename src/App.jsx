@@ -9,15 +9,11 @@ import {
   Briefcase,
   Code,
   Sparkles,
-  Clock,
   RefreshCw,
   Eye,
-  Share2,
   X,
   ChevronRight,
   Mail,
-  Shield,
-  Layers,
   Zap,
   Globe,
   Star
@@ -314,138 +310,87 @@ function App() {
         <div className="container">
           <div className="section-header">
             <span className="small-label">Our Solution</span>
-            <h2 className="section-title">One AI. One Portfolio. One Professional Identity.</h2>
-            <p className="body-large" style={{ marginTop: '16px', maxWidth: '640px', marginLeft: 'auto', marginRight: 'auto' }}>
-              Alterious aggregates your professional footprint and uses AI to curate a live portfolio website that communicates your full potential.
-            </p>
+            <h2 className="section-title">One AI. One Portfolio.<br />One Professional Identity.</h2>
           </div>
 
-          <div className="solution-grid">
-            {/* Left Column (Inputs) */}
-            <div className="solution-column-left">
-              <div className="solution-source-card">
-                <div>
-                  <h4 style={{ fontWeight: 700, fontSize: '16px' }}>GitHub Repos</h4>
-                  <p style={{ fontSize: '13px', opacity: 0.7 }}>Fetch, analyze, and format project logs</p>
+          <div className="solution-layout">
+            {/* Left Column - 5 Input Cards */}
+            <div className="solution-left-cards">
+              <div className="solution-input-card">
+                <div className="solution-input-card-icon" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                  <Github size={20} color="white" />
                 </div>
-                <Github size={20} className="solution-source-icon" />
+                <span className="solution-input-card-text">GitHub</span>
               </div>
-              <div className="solution-source-card">
-                <div>
-                  <h4 style={{ fontWeight: 700, fontSize: '16px' }}>LinkedIn Profile</h4>
-                  <p style={{ fontSize: '13px', opacity: 0.7 }}>Import career roles and experiences</p>
+              <div className="solution-input-card">
+                <div className="solution-input-card-icon" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                  <Linkedin size={20} color="#0077B5" fill="#0077B5" />
                 </div>
-                <Linkedin size={20} className="solution-source-icon" fill="var(--color-accent)" />
+                <span className="solution-input-card-text">LinkedIn</span>
               </div>
-              <div className="solution-source-card">
-                <div>
-                  <h4 style={{ fontWeight: 700, fontSize: '16px' }}>CV / Resume</h4>
-                  <p style={{ fontSize: '13px', opacity: 0.7 }}>Extract written bio and competencies</p>
+              <div className="solution-input-card">
+                <div className="solution-input-card-icon" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                  <FileText size={20} color="#6B5DFF" />
                 </div>
-                <FileText size={20} className="solution-source-icon" />
+                <span className="solution-input-card-text">CV / Resume</span>
+              </div>
+              <div className="solution-input-card">
+                <div className="solution-input-card-icon" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                  <Award size={20} color="#63D7C9" />
+                </div>
+                <span className="solution-input-card-text">Certificates</span>
+              </div>
+              <div className="solution-input-card">
+                <div className="solution-input-card-icon" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                  <Briefcase size={20} color="#63D7C9" />
+                </div>
+                <span className="solution-input-card-text">Projects</span>
               </div>
             </div>
 
-            {/* Center Core Circle (AI Brain Core) */}
-            <div className="solution-center-visual">
-              {/* Dynamic Connecting Lines SVG */}
-              <svg width="100%" height="100%" style={{ position: 'absolute', top: 0, left: 0, zIndex: 0, pointerEvents: 'none' }}>
-                <path d="M 50,100 Q 150,200 200,200" stroke="var(--color-accent)" strokeWidth="2" fill="none" opacity="0.3" />
-                <path d="M 50,200 Q 150,200 200,200" stroke="var(--color-accent)" strokeWidth="2" fill="none" opacity="0.3" />
-                <path d="M 50,300 Q 150,200 200,200" stroke="var(--color-accent)" strokeWidth="2" fill="none" opacity="0.3" />
-
-                <path d="M 350,100 Q 250,200 200,200" stroke="var(--color-accent)" strokeWidth="2" fill="none" opacity="0.3" />
-                <path d="M 350,200 Q 250,200 200,200" stroke="var(--color-accent)" strokeWidth="2" fill="none" opacity="0.3" />
-                <path d="M 350,300 Q 250,200 200,200" stroke="var(--color-accent)" strokeWidth="2" fill="none" opacity="0.3" />
+            {/* Center - Brain + connecting lines + placeholder image */}
+            <div className="solution-center">
+              <svg width="100%" height="300" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', pointerEvents: 'none', zIndex: 0 }}>
+                {/* Lines from left cards to brain */}
+                <line x1="0" y1="60" x2="45%" y2="150" stroke="#3A737F" strokeWidth="1.5" opacity="0.5" />
+                <line x1="0" y1="100" x2="45%" y2="150" stroke="#3A737F" strokeWidth="1.5" opacity="0.5" />
+                <line x1="0" y1="150" x2="45%" y2="150" stroke="#3A737F" strokeWidth="1.5" opacity="0.5" />
+                <line x1="0" y1="200" x2="45%" y2="150" stroke="#3A737F" strokeWidth="1.5" opacity="0.5" />
+                <line x1="0" y1="240" x2="45%" y2="150" stroke="#3A737F" strokeWidth="1.5" opacity="0.5" />
+                {/* Line from brain to right */}
+                <line x1="55%" y1="150" x2="100%" y2="150" stroke="#3A737F" strokeWidth="1.5" opacity="0.5" />
               </svg>
-
-              <div className="brain-glow-circle">
-                <div className="brain-svg-container">
-                  {/* SVG Brain Icon */}
-                  <svg className="brain-svg" viewBox="0 0 100 100">
-                    {/* Outline of Left Lobe */}
-                    <path d="M 50,25 C 38,25 30,32 30,42 C 30,48 34,53 38,55 C 34,57 32,62 32,67 C 32,75 38,80 50,80" />
-                    {/* Outline of Right Lobe */}
-                    <path d="M 50,25 C 62,25 70,32 70,42 C 70,48 66,53 62,55 C 66,57 68,62 68,67 C 68,75 62,80 50,80" />
-                    {/* Internal neural connections */}
-                    <path d="M 50,25 L 50,80 M 35,42 Q 50,45 65,42 M 34,55 Q 50,58 66,55 M 35,67 Q 50,70 65,67" strokeDasharray="3 3" />
-                    <circle cx="50" cy="35" r="3" fill="var(--color-accent)" />
-                    <circle cx="42" cy="48" r="2.5" fill="var(--color-accent)" />
-                    <circle cx="58" cy="52" r="2.5" fill="var(--color-accent)" />
-                    <circle cx="48" cy="65" r="3" fill="var(--color-accent)" />
-                  </svg>
-                </div>
-              </div>
+              <div className="solution-brain-circle">🧠</div>
+              <div className="solution-placeholder-img">[ Image Placeholder ]</div>
             </div>
 
-            {/* Right Column (Extra Data Sources) */}
-            <div className="solution-column-right">
-              <div className="solution-source-card">
-                <Award size={20} className="solution-source-icon" />
-                <div>
-                  <h4 style={{ fontWeight: 700, fontSize: '16px' }}>Certificates</h4>
-                  <p style={{ fontSize: '13px', opacity: 0.7 }}>Verify and showcase credentials</p>
+            {/* Right Column - Portfolio URL + Checklist */}
+            <div className="solution-right-panel">
+              <div>
+                <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.6)', marginBottom: '12px', fontWeight: 500 }}>Your Portfolio Website</p>
+                <div className="solution-url-box">
+                  <span className="solution-url-text">alterius.ai/username</span>
+                  <div className="solution-url-check">
+                    <Check size={14} />
+                  </div>
                 </div>
               </div>
-              <div className="solution-source-card">
-                <Briefcase size={20} className="solution-source-icon" />
-                <div>
-                  <h4 style={{ fontWeight: 700, fontSize: '16px' }}>Projects</h4>
-                  <p style={{ fontSize: '13px', opacity: 0.7 }}>Sync work proofs dynamically</p>
+              <div className="solution-checklist">
+                <div className="solution-check-item">
+                  <div className="solution-check-bullet"><Check size={12} /></div>
+                  <span>Auto-generated portfolio</span>
                 </div>
-              </div>
-              <div className="solution-source-card">
-                <Sparkles size={20} className="solution-source-icon" />
-                <div>
-                  <h4 style={{ fontWeight: 700, fontSize: '16px' }}>AI Co-Author</h4>
-                  <p style={{ fontSize: '13px', opacity: 0.7 }}>Write copy and clean typography</p>
+                <div className="solution-check-item">
+                  <div className="solution-check-bullet"><Check size={12} /></div>
+                  <span>AI-written project descriptions</span>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Unified Output Mockup Frame */}
-          <div className="solution-mockup-wrapper">
-            <div className="solution-mockup-address">
-              <div className="solution-address-text">
-                <Globe size={14} />
-                <span>alterious.ai/username</span>
-                <Check size={12} className="solution-check-icon" />
-              </div>
-              <div style={{ display: 'flex', gap: '4px' }}>
-                <div className="mockup-dot" style={{ width: '6px', height: '6px' }}></div>
-                <div className="mockup-dot" style={{ width: '6px', height: '6px' }}></div>
-                <div className="mockup-dot" style={{ width: '6px', height: '6px' }}></div>
-              </div>
-            </div>
-            <div className="solution-mockup-inner">
-              <div className="solution-feature-row">
-                <div className="solution-feature-bullet">
-                  <Check size={12} />
+                <div className="solution-check-item">
+                  <div className="solution-check-bullet"><Check size={12} /></div>
+                  <span>Live GitHub syncing</span>
                 </div>
-                <div>
-                  <h4 className="solution-feature-title">Auto-generated portfolio website</h4>
-                  <p className="solution-feature-desc">Instantly matches the premium spacing, grids, and typography of custom sites.</p>
-                </div>
-              </div>
-
-              <div className="solution-feature-row">
-                <div className="solution-feature-bullet">
-                  <Check size={12} />
-                </div>
-                <div>
-                  <h4 className="solution-feature-title">AI-written project summaries</h4>
-                  <p className="solution-feature-desc">Extracts commits and code logs, writing summaries that highlight your impact clearly.</p>
-                </div>
-              </div>
-
-              <div className="solution-feature-row">
-                <div className="solution-feature-bullet">
-                  <Check size={12} />
-                </div>
-                <div>
-                  <h4 className="solution-feature-title">Live GitHub & LinkedIn synchronization</h4>
-                  <p className="solution-feature-desc">Any changes or new features added to external repositories update the page in real-time.</p>
+                <div className="solution-check-item">
+                  <div className="solution-check-bullet"><Check size={12} /></div>
+                  <span>Always up to date</span>
                 </div>
               </div>
             </div>
@@ -457,8 +402,8 @@ function App() {
       <section className="section how-it-works-section" id="how-it-works">
         <div className="container">
           <div className="section-header">
-            <span className="small-label">Process Flow</span>
-            <h2 className="section-title">Create your portfolio in minutes</h2>
+            <span className="small-label">How It Works</span>
+            <h2 className="section-title">Create your portfolio<br />in minutes</h2>
           </div>
 
           <div className="how-it-works-grid">
@@ -469,36 +414,32 @@ function App() {
               <div className="step-item">
                 <div className="step-icon-wrapper">01</div>
                 <div className="step-content">
-                  <span className="step-num">Connect Profiles</span>
-                  <h4 className="step-title">Connect LinkedIn & GitHub</h4>
-                  <p className="step-desc">Provide quick read-only access to your professional timelines and code repositories.</p>
+                  <h4 className="step-title">Connect</h4>
+                  <p className="step-desc">Connect your LinkedIn and GitHub profiles.</p>
                 </div>
               </div>
 
               <div className="step-item">
                 <div className="step-icon-wrapper">02</div>
                 <div className="step-content">
-                  <span className="step-num">Upload Files</span>
-                  <h4 className="step-title">Upload your CV / Resume</h4>
-                  <p className="step-desc">Our AI parses files to extract background context, skills, and unique experiences.</p>
+                  <h4 className="step-title">Upload</h4>
+                  <p className="step-desc">Upload your CV / Resume.</p>
                 </div>
               </div>
 
               <div className="step-item">
                 <div className="step-icon-wrapper">03</div>
                 <div className="step-content">
-                  <span className="step-num">Generate Layout</span>
-                  <h4 className="step-title">AI curates and compiles your page</h4>
-                  <p className="step-desc">Select layouts and color schemes. The AI writes descriptions and generates code structures.</p>
+                  <h4 className="step-title">Generate</h4>
+                  <p className="step-desc">Our AI analyzes and builds your portfolio.</p>
                 </div>
               </div>
 
               <div className="step-item">
                 <div className="step-icon-wrapper">04</div>
                 <div className="step-content">
-                  <span className="step-num">Share Website</span>
-                  <h4 className="step-title">Share a single unified link</h4>
-                  <p className="step-desc">Host it under alterious.ai/name or connect a custom domain to impress hiring managers.</p>
+                  <h4 className="step-title">Share</h4>
+                  <p className="step-desc">Share a single link everywhere.</p>
                 </div>
               </div>
             </div>
@@ -552,51 +493,50 @@ function App() {
       <section className="section benefits-section">
         <div className="container">
           <div className="section-header">
-            <span className="small-label">Features & Benefits</span>
             <h2 className="section-title">Why Students Love alterious.ai</h2>
           </div>
 
           <div className="benefits-grid">
             {/* Card 1 */}
             <div className="card-standard">
-              <Clock className="benefit-card-icon" size={32} />
+              <Zap className="benefit-card-icon" size={32} />
               <h3 className="benefit-card-title">Save Hours</h3>
-              <p className="benefit-card-desc">No coding, web design, or content writing required. Go from zero to live site in 3 minutes.</p>
+              <p className="benefit-card-desc">No coding or design required.</p>
             </div>
 
             {/* Card 2 */}
             <div className="card-standard">
-              <Award className="benefit-card-icon" size={32} />
+              <Star className="benefit-card-icon" size={32} />
               <h3 className="benefit-card-title">Professional Branding</h3>
-              <p className="benefit-card-desc">Look instantly internship-ready. Features curated spacing, typography, and beautiful mockups.</p>
+              <p className="benefit-card-desc">Look internship-ready instantly.</p>
             </div>
 
             {/* Card 3 */}
             <div className="card-standard">
               <RefreshCw className="benefit-card-icon" size={32} />
               <h3 className="benefit-card-title">Auto Updates</h3>
-              <p className="benefit-card-desc">Your portfolio site evolves alongside your career. Pushed commits update descriptions automatically.</p>
+              <p className="benefit-card-desc">Portfolio evolves with your career.</p>
             </div>
 
             {/* Card 4 */}
             <div className="card-standard">
               <Eye className="benefit-card-icon" size={32} />
               <h3 className="benefit-card-title">Better Visibility</h3>
-              <p className="benefit-card-desc">Showcase side projects beautifully. Generates crisp UI previews and documentation tags.</p>
+              <p className="benefit-card-desc">Showcase projects beautifully.</p>
             </div>
 
             {/* Card 5 */}
             <div className="card-standard">
               <Sparkles className="benefit-card-icon" size={32} />
               <h3 className="benefit-card-title">AI Generated Content</h3>
-              <p className="benefit-card-desc">Features intelligent writing assistants that draft explanations and structure content clean.</p>
+              <p className="benefit-card-desc">Smart project summaries.</p>
             </div>
 
             {/* Card 6 */}
             <div className="card-standard">
-              <Share2 className="benefit-card-icon" size={32} />
+              <Globe className="benefit-card-icon" size={32} />
               <h3 className="benefit-card-title">Share Anywhere</h3>
-              <p className="benefit-card-desc">Get a single responsive URL representing your entire technical identity, from CV to code.</p>
+              <p className="benefit-card-desc">One link for everything.</p>
             </div>
           </div>
         </div>
@@ -856,6 +796,7 @@ function App() {
               <div className="footer-social-links">
                 <a href="#linkedin" className="footer-social-btn"><Linkedin size={16} fill="white" /></a>
                 <a href="#github" className="footer-social-btn"><Github size={16} /></a>
+                <a href="#instagram" className="footer-social-btn"><Instagram size={16} /></a>
                 <a href="#twitter" className="footer-social-btn">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
